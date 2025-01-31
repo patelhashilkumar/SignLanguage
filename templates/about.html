@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Sign Language Translator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-timberwolf: #D6D2D2;
+            --color-pale-purple: #F1E4F3;
+            --color-orchid-pink: #F4BBD3;
+            --color-persian-pink: #F686BD;
+            --color-cyclamen: #FE5D9F;
+            --primary-gradient: linear-gradient(135deg, #F686BD 0%, #FE5D9F 100%);
+            --secondary-gradient: linear-gradient(135deg, #F4BBD3 0%, #F686BD 100%);
+            --text-primary: #2C2C2C;
+            --text-secondary: #666666;
+            --bg-primary: #F1E4F3;
+            --bg-secondary: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(244, 187, 211, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(254, 93, 159, 0.2) 0%, transparent 20%);
+        }
+
+        .navbar {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(254, 93, 159, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-cyclamen);
+        }
+
+        .about-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .about-header h1 {
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .about-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .about-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(254, 93, 159, 0.1);
+        }
+
+        .about-card h2 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-card h2 i {
+            color: var(--color-cyclamen);
+            font-size: 1.8rem;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .team-section {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .team-section h2 {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(254, 93, 159, 0.1);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .team-member h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid, .team-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .about-header h1 {
+                font-size: 2rem;
+            }
+
+            .about-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="/" class="logo">
+                <i class="fas fa-hands"></i>
+                SignTranslate
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about" class="active">About</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="about-container">
+        <div class="about-header">
+            <h1>Bridging Communication Gaps</h1>
+            <p>We're on a mission to make communication accessible to everyone through innovative technology and artificial intelligence. Our sign language translation platform represents a step forward in creating a more inclusive world.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h2><i class="fas fa-bullseye"></i>Our Mission</h2>
+                <p>To break down communication barriers between the deaf community and the hearing world using cutting-edge technology. We believe that everyone deserves to be heard and understood, regardless of their preferred method of communication.</p>
+                <p>Through our AI-powered platform, we're making real-time sign language translation accessible, accurate, and effortless for both personal and professional use.</p>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fas fa-lightbulb"></i>Our Vision</h2>
+                <p>We envision a world where language differences no longer create barriers to communication. Our goal is to become the leading platform for sign language translation, continuously improving our technology to serve the global community.</p>
+                <p>We're committed to advancing sign language recognition technology and making it freely available to those who need it most.</p>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fas fa-code"></i>Technology</h2>
+                <p>Our platform leverages state-of-the-art artificial intelligence and machine learning algorithms to provide accurate, real-time sign language translation. We use advanced computer vision techniques to detect and interpret hand gestures, facial expressions, and body language.</p>
+                <p>Key features include:</p>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li>Real-time video processing</li>
+                    <li>Advanced gesture recognition</li>
+                    <li>Machine learning models</li>
+                    <li>Neural network architecture</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fas fa-heart"></i>Community Impact</h2>
+                <p>Our platform is making a real difference in various sectors:</p>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li>Educational institutions facilitating better communication between students and teachers</li>
+                    <li>Healthcare settings improving patient-doctor communication</li>
+                    <li>Workplace environments promoting inclusive communication</li>
+                    <li>Public services enhancing accessibility</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>AI Development</h3>
+                    <p>Our AI team specializes in machine learning and computer vision, continuously improving the accuracy and speed of our translation system.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Accessibility Experts</h3>
+                    <p>Working closely with the deaf community to ensure our platform meets real-world communication needs effectively.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Dedicated to providing excellent user support and gathering community feedback for continuous improvement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
