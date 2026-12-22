@@ -1,36 +1,66 @@
-# Sign Language Detector
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Sign Language Detector" width="100%">
+</p>
 
-This program uses your computer's camera to detect and interpret sign language gestures in real-time using MediaPipe for hand tracking and Google's Gemini AI for sign language interpretation.
+<p align="center">
+  <img alt="Python: OpenCV" src="https://img.shields.io/badge/Python-OpenCV-5C3EE8?logo=opencv&logoColor=white">
+  <img alt="hands: MediaPipe" src="https://img.shields.io/badge/hands-MediaPipe-0097A7">
+  <img alt="AI: Gemini 1.5 Flash" src="https://img.shields.io/badge/AI-Gemini%201.5%20Flash-8E75B2?logo=googlegemini&logoColor=white">
+  <img alt="web: Flask" src="https://img.shields.io/badge/web-Flask-000000?logo=flask&logoColor=white">
+</p>
 
-## Setup Instructions
+<p align="center"><b>Reads hand signs from a camera</b><br>
+<i>MediaPipe finds the hand, Gemini interprets the sign, and the answer appears on screen.</i></p>
 
-1. Install the required dependencies:
+<p align="center">
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#️-pipeline"><b>🛠️ Pipeline</b></a>
+</p>
+
+---
+
+## 🛠️ Pipeline
+
+```mermaid
+flowchart LR
+    A["Camera frame"] --> B["MediaPipe<br/>hand landmarks"]
+    B --> C["Gemini<br/>every 2 seconds"]
+    C --> D["Text on screen"]
+```
+
+---
+
+## 💻 Quickstart
+
 ```bash
+git clone https://github.com/patelhashilkumar/SignLanguage.git
+cd SignLanguage
 pip install -r requirements.txt
 ```
 
-2. Get a Google API key for Gemini:
-   - Go to the Google Cloud Console
-   - Create a new project or select an existing one
-   - Enable the Gemini API
-   - Create credentials (API key)
-   - Replace 'your-api-key-here' in sign_language_detector.py with your actual API key
+Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and set it in
+`sign_language_detector.py`. Do not commit the real key.
 
-3. Run the program:
-```bash
-python sign_language_detector.py
+| Mode | Command | Then |
+|---|---|---|
+| Desktop window | `python sign_language_detector.py` | press `q` to quit |
+| Web app | `python app.py` | open **http://localhost:8080** |
+
+---
+
+## 💡 Tips
+
+* Use good lighting.
+* Keep your whole hand in view.
+* Hold each sign for a moment; the model is asked once every 2 seconds.
+
+---
+
+## 🗂️ Repository
+
+```text
+sign_language_detector.py   hand tracking and Gemini call
+app.py                      Flask site
+templates/                  home · translate · about · contact
+static/js/main.js           sends camera frames
 ```
-
-## Usage
-
-- The program will open your webcam and start tracking your hand movements
-- Make sign language gestures in front of the camera
-- The program will interpret the signs every 2 seconds and display the result on screen
-- Press 'q' to quit the program
-
-## Notes
-
-- Ensure good lighting for better hand detection
-- Position your hand clearly in front of the camera
-- Make deliberate gestures and hold them for a moment
-- The program has a 2-second delay between interpretations to avoid API rate limits
