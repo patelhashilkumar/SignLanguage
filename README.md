@@ -13,24 +13,19 @@
 <i>MediaPipe finds the hand, Gemini interprets the sign, and the answer appears on screen.</i></p>
 
 <p align="center">
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#️-pipeline"><b>🛠️ Pipeline</b></a>
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#pipeline"><b>Pipeline</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ Pipeline
+## Pipeline
 
-```mermaid
-flowchart LR
-    A["Camera frame"] --> B["MediaPipe<br/>hand landmarks"]
-    B --> C["Gemini<br/>every 2 seconds"]
-    C --> D["Text on screen"]
-```
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how Sign Language Detector works" width="100%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 ```bash
 git clone https://github.com/patelhashilkumar/SignLanguage.git
@@ -46,17 +41,17 @@ Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 | Desktop window | `python sign_language_detector.py` | press `q` to quit |
 | Web app | `python app.py` | open **http://localhost:8080** |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💡 Tips
+## Tips
 
 * Use good lighting.
 * Keep your whole hand in view.
 * Hold each sign for a moment; the model is asked once every 2 seconds.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 sign_language_detector.py   hand tracking and Gemini call
