@@ -1,13 +1,13 @@
 import cv2
 import mediapipe as mp
-import google.generativeai as genai
 import numpy as np
 from datetime import datetime
-import base64
 import os
 import sys
 
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 
 # Initialize MediaPipe
 mp_hands = mp.solutions.hands
@@ -25,8 +25,8 @@ load_dotenv()
 GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
 if not GOOGLE_API_KEY:
     sys.exit('Set GOOGLE_API_KEY first: copy .env.example to .env and add your Gemini key.')
-genai.configure(api_key=GOOGLE_API_KEY)
-model = genai.GenerativeModel('gemini-1.5-flash')
+client = genai.Client(api_key=GOOGLE_API_KEY)
+GEMINI_MODEL = os.getenv('GEMINI_MODEL') or 'gemini-3.6-flash'
 
 # Constants
 PREDICTION_INTERVAL = 2  # seconds
@@ -60,16 +60,13 @@ def process_frame(frame):
             
             # Encode the frame with landmarks
             _, buffer = cv2.imencode('.jpg', frame)
-            image_bytes = base64.b64encode(buffer).decode('utf-8')
+            image = types.Part.from_bytes(data=buffer.tobytes(), mime_type='image/jpeg')
             
             prompt = """Input an image showing a hand gesture. The AI should analyze the gesture, recognize its meaning based on pre-trained data, and output the corresponding word or phrase in English. Focus on high accuracy, proper context, and seamless interpretation of static or dynamic gestures. Output should be short and brief"""
             
-            response = model.generate_content([
-                prompt,
-                {"mime_type": "image/jpeg", "data": image_bytes}
-            ])
+            response = client.models.generate_content(model=GEMINI_MODEL, contents=[prompt, image])
             
-            return response.text
+            return response.text or "No sign recognised"
         
         return "No hand gestures detected"
         

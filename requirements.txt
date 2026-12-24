@@ -1,6 +1,7 @@
-flask>=2.0.1
-opencv-python>=4.8.0
-mediapipe>=0.10.0
-google-generativeai>=0.4.0
-numpy>=1.24.0
+flask>=3.0
+# 0.10.21 is the last MediaPipe with the hand tracker used here. It needs Python 3.9 to 3.12.
+mediapipe==0.10.21
+opencv-python<4.12
+google-genai>=1.0
+numpy<2
 python-dotenv>=1.0.0

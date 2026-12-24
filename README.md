@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Python: OpenCV" src="https://img.shields.io/badge/Python-OpenCV-5C3EE8?logo=opencv&logoColor=white">
   <img alt="hands: MediaPipe" src="https://img.shields.io/badge/hands-MediaPipe-0097A7">
-  <img alt="AI: Gemini 1.5 Flash" src="https://img.shields.io/badge/AI-Gemini%201.5%20Flash-8E75B2?logo=googlegemini&logoColor=white">
+  <img alt="AI: Gemini Flash" src="https://img.shields.io/badge/AI-Gemini%20Flash-8E75B2?logo=googlegemini&logoColor=white">
   <img alt="web: Flask" src="https://img.shields.io/badge/web-Flask-000000?logo=flask&logoColor=white">
 </p>
 
@@ -26,6 +26,8 @@
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
 ## Quickstart
+
+You need Python 3.9 to 3.12. The MediaPipe version used here does not support newer ones.
 
 ```bash
 git clone https://github.com/patelhashilkumar/SignLanguage.git
