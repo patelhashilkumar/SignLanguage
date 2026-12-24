@@ -4,7 +4,10 @@ import google.generativeai as genai
 import numpy as np
 from datetime import datetime
 import base64
+import os
 import sys
+
+from dotenv import load_dotenv
 
 # Initialize MediaPipe
 mp_hands = mp.solutions.hands
@@ -17,7 +20,11 @@ hands = mp_hands.Hands(
 mp_draw = mp.solutions.drawing_utils
 
 # Configure Gemini AI
-GOOGLE_API_KEY = 'AIzaSyDUt6WWTR7TkwvZ7W0tYiYRU1o4D_fMW7w'
+# The key comes from the environment or a local .env file, never from the code
+load_dotenv()
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
+if not GOOGLE_API_KEY:
+    sys.exit('Set GOOGLE_API_KEY first: copy .env.example to .env and add your Gemini key.')
 genai.configure(api_key=GOOGLE_API_KEY)
 model = genai.GenerativeModel('gemini-1.5-flash')
 

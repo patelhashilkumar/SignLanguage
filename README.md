@@ -33,8 +33,12 @@ cd SignLanguage
 pip install -r requirements.txt
 ```
 
-Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and set it in
-`sign_language_detector.py`. Do not commit the real key.
+Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and put it in a
+`.env` file. Git ignores that file, so the key stays on your computer.
+
+```bash
+cp .env.example .env   # then add your key after GOOGLE_API_KEY=
+```
 
 | Mode | Command | Then |
 |---|---|---|
